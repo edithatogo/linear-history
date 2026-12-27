@@ -167,7 +167,7 @@ export class GitAnalyzer {
         const branchOutput = await this.execGitCommand(['branch'], repoPath);
         const branchLines = branchOutput.split('\n');
         for (const line of branchLines) {
-          const trimmedLine = line.trim().replace('*', '').trim();
+          const trimmedLine = line.trim().replace(/^\*\s*/, '').trim();
           if (trimmedLine) {
             try {
               const hash = await this.execGitCommand(['rev-parse', trimmedLine], repoPath);
